@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>许峥嵘 · 个人作品集</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #16181d;
+    --ink-2: #555b66;
+    --ink-3: #9aa0a8;
+    --line: #ececee;
+    --accent: #4f46e5;
+    --accent-soft: #eef0ff;
+    --radius: 16px;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--accent); color: #fff; }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+  section { padding: 88px 0; }
+  .eyebrow {
+    font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; margin-bottom: 14px;
+  }
+  h2 { font-size: 32px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+
+  /* 滚动浮现 */
+  .reveal {
+    opacity: 0; transform: translateY(26px);
+    transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* 导航 */
+  nav {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+  .logo { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; align-items: center; gap: 30px; }
+  .nav-links a { font-size: 14px; color: var(--ink-2); transition: color .2s; }
+  .nav-links a:hover { color: var(--ink); }
+  .menu-btn {
+    display: none; background: none; border: 1px solid var(--line); border-radius: 10px;
+    width: 40px; height: 40px; cursor: pointer; flex-direction: column;
+    align-items: center; justify-content: center; gap: 5px;
+  }
+  .menu-btn i { display: block; width: 18px; height: 1.6px; background: var(--ink); border-radius: 2px; transition: transform .25s; }
+
+  /* Hero */
+  .hero { padding: 128px 0 72px; }
+  .hero h1 {
+    font-size: 60px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 18px;
+  }
+  .hero .role {
+    font-size: 19px; color: var(--accent); font-weight: 500; margin-bottom: 20px;
+  }
+  .hero .tagline { font-size: 16px; color: var(--ink-2); max-width: 560px; }
+  .hero .scroll-hint {
+    margin-top: 56px; display: inline-flex; align-items: center; gap: 10px;
+    font-size: 13px; color: var(--ink-3);
+  }
+  .hero .scroll-hint .dot { width: 22px; height: 34px; border: 1.6px solid var(--ink-3); border-radius: 11px; position: relative; }
+  .hero .scroll-hint .dot::after {
+    content: ""; position: absolute; left: 50%; top: 6px; width: 3px; height: 7px;
+    background: var(--accent); border-radius: 2px; transform: translateX(-50%);
+    animation: wheel 1.8s ease infinite;
+  }
+  @keyframes wheel { 0% { opacity: 0; top: 6px; } 40% { opacity: 1; } 100% { opacity: 0; top: 18px; } }
+  .hero .anim { opacity: 0; transform: translateY(20px); animation: fadeUp .8s var(--ease) forwards; }
+  .hero .anim:nth-child(1) { animation-delay: .05s; }
+  .hero .anim:nth-child(2) { animation-delay: .2s; }
+  .hero .anim:nth-child(3) { animation-delay: .35s; }
+  .hero .anim:nth-child(4) { animation-delay: .5s; }
+  @keyframes fadeUp { to { opacity: 1; transform: none; } }
+
+  /* 关于 */
+  .about-grid { display: grid; grid-template-columns: 240px 1fr; gap: 52px; align-items: start; }
+  .avatar {
+    width: 240px; height: 300px; border-radius: var(--radius); overflow: hidden;
+    background: var(--line); box-shadow: 0 20px 50px rgba(20,20,30,0.12);
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease); }
+  .avatar:hover img { transform: scale(1.04); }
+  .about-text p { margin-bottom: 14px; color: var(--ink-2); font-size: 15.5px; }
+  .about-text p b { color: var(--ink); font-weight: 600; }
+  .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13px; color: var(--ink-2);
+    border: 1px solid var(--line); border-radius: 999px; padding: 7px 15px;
+    background: #fff; transition: border-color .25s, color .25s, transform .25s var(--ease);
+  }
+  .badge:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .badge em { font-style: normal; color: var(--accent); }
+
+  /* 作品 */
+  .work-intro { color: var(--ink-2); font-size: 15.5px; max-width: 640px; margin-bottom: 40px; }
+  .feature { margin-bottom: 26px; }
+  .feature video {
+    width: 100%; display: block; border-radius: var(--radius);
+    background: #000; max-height: 560px; object-fit: contain;
+  }
+  .feature .cap, .gallery-item .cap {
+    padding: 14px 4px 0; font-size: 13.5px; color: var(--ink-2);
+  }
+  .cap b { color: var(--ink); font-weight: 600; }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .gallery-item {
+    cursor: zoom-in; border-radius: var(--radius); overflow: hidden;
+    background: var(--line); position: relative;
+  }
+  .gallery-item img {
+    width: 100%; height: 100%; aspect-ratio: 4/5; object-fit: cover; display: block;
+    transition: transform .7s var(--ease), opacity .5s;
+  }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-item::after {
+    content: "查看"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 14px; letter-spacing: 0.1em; background: rgba(20,20,30,0);
+    opacity: 0; transition: opacity .3s, background .3s;
+  }
+  .gallery-item:hover::after { opacity: 1; background: rgba(20,20,30,0.32); }
+  .gallery.portrait .gallery-item img { aspect-ratio: 9/16; }
+  .gallery-item.landscape { grid-column: 1 / -1; }
+  .gallery-item.landscape img { aspect-ratio: 16/10; }
+  .gallery.portrait.one { grid-template-columns: 280px; }
+  h3.sub { font-size: 19px; font-weight: 600; margin-bottom: 6px; }
+  .sub-line { font-size: 14px; color: var(--ink-2); margin-bottom: 22px; }
+
+  /* 数据 */
+  .stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-top: 48px; padding-bottom: 48px; }
+  .stat { text-align: center; }
+  .stat .num { font-size: 44px; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); }
+  .stat .num i { font-style: normal; color: var(--accent); }
+  .stat .label { font-size: 13.5px; color: var(--ink-3); margin-top: 6px; }
+
+  /* 经历 */
+  .exp { border-left: 1.5px solid var(--line); padding-left: 30px; margin-bottom: 46px; position: relative; }
+  .exp::before {
+    content: ""; position: absolute; left: -5px; top: 4px; width: 9px; height: 9px;
+    border-radius: 50%; background: #fff; border: 2px solid var(--accent);
+  }
+  .exp .time { font-size: 13px; color: var(--ink-3); letter-spacing: 0.02em; }
+  .exp h3 { font-size: 20px; font-weight: 600; margin: 3px 0 2px; }
+  .exp .company { font-size: 14px; color: var(--accent); font-weight: 500; margin-bottom: 12px; }
+  .exp ul { list-style: none; }
+  .exp li { position: relative; padding-left: 18px; margin-bottom: 7px; font-size: 15px; color: var(--ink-2); }
+  .exp li::before { content: ""; position: absolute; left: 0; top: 11px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: .55; }
+
+  /* 技能 */
+  .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .skill {
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px;
+    transition: transform .35s var(--ease), border-color .3s, box-shadow .35s var(--ease);
+  }
+  .skill:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 16px 40px rgba(79,70,229,0.10); }
+  .skill .ic { font-size: 22px; margin-bottom: 14px; }
+  .skill h4 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .skill p { font-size: 13.5px; color: var(--ink-2); line-height: 1.65; }
+
+  /* 联系 */
+  .contact { background: #fafafa; border: 1px solid var(--line); border-radius: 22px; padding: 60px 40px; text-align: center; }
+  .contact h2 { margin-bottom: 12px; }
+  .contact .lead { color: var(--ink-2); margin-bottom: 30px; font-size: 15px; }
+  .contact .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .contact .cta a {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); border-radius: 999px; padding: 13px 26px;
+    font-size: 15px; font-weight: 500; background: #fff; transition: all .3s var(--ease);
+  }
+  .contact .cta a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(20,20,30,0.08); }
+  .contact .cta a.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .contact .cta a.primary:hover { background: #4338ca; border-color: #4338ca; }
+
+  footer { padding: 46px 0; text-align: center; color: var(--ink-3); font-size: 13px; }
+
+  /* 灯箱 */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
+    background: rgba(12,12,16,0.9); opacity: 0; pointer-events: none; transition: opacity .3s;
+    backdrop-filter: blur(6px);
+  }
+  .lightbox.open { opacity: 1; pointer-events: auto; }
+  .lightbox .stage { max-width: min(88vw, 880px); max-height: 84vh; text-align: center; }
+  .lightbox img { max-width: 100%; max-height: 76vh; border-radius: 8px; box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
+  .lightbox .cap { color: #e6e6e6; font-size: 14px; margin-top: 16px; }
+  .lightbox .btn {
+    position: absolute; background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2);
+    width: 46px; height: 46px; border-radius: 50%; font-size: 20px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; transition: background .2s;
+  }
+  .lightbox .btn:hover { background: rgba(255,255,255,0.22); }
+  .lightbox .close { top: 26px; right: 26px; }
+  .lightbox .prev { left: 26px; top: 50%; transform: translateY(-50%); }
+  .lightbox .next { right: 26px; top: 50%; transform: translateY(-50%); }
+
+  @media (max-width: 760px) {
+    .hero h1 { font-size: 42px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .avatar { width: 100%; max-width: 320px; height: 380px; }
+    .gallery { grid-template-columns: 1fr 1fr; }
+    .stats .wrap { grid-template-columns: 1fr 1fr; }
+    .skills { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .menu-btn { display: flex; }
+    nav.mobile-open .nav-links {
+      display: flex; flex-direction: column; position: absolute; top: 62px; left: 0; right: 0;
+      background: #fff; border-bottom: 1px solid var(--line); padding: 18px 28px; gap: 18px;
+    }
+    .lightbox .prev { left: 10px; } .lightbox .next { right: 10px; }
+    .contact { padding: 44px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <span class="logo">许峥嵘<span>.</span></span>
+    <div class="nav-links">
+      <a href="#about">关于</a>
+      <a href="#work">作品</a>
+      <a href="#results">战绩</a>
+      <a href="#exp">经历</a>
+      <a href="#skills">技能</a>
+      <a href="#contact">联系</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="菜单"><i></i><i></i><i></i></button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1 class="anim">你好，我是<br>许峥嵘</h1>
+    <div class="role anim">运营 · AI 内容创作</div>
+    <p class="tagline anim">音乐学出身，辅修法学。习惯用 AI 工具把想法快速变成能落地的内容与产品，独立跑通过从选品、内容引流到数据复盘的完整运营闭环。</p>
+    <div class="scroll-hint anim"><span class="dot"></span>向下滚动，看看我的作品</div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow reveal">About</div>
+    <h2 class="reveal">关于我</h2>
+    <div class="about-grid reveal" style="margin-top:36px;">
+      <div class="avatar"><img src="me.jpg" alt="许峥嵘"></div>
+      <div class="about-text">
+        <p>吉首大学 <b>音乐学</b>本科（辅修<b>法学</b>），2027 届。既懂内容与审美，又用辅修法学训练出严谨与合规意识。</p>
+        <p>实习与实践中独立跑通电商运营的完整链路——从选品、上架、内容引流，到数据复盘、利润优化。习惯用 AI 工具（即梦、ChatGPT、Claude Code 等）提效，也喜欢自己动手做点小实验：比如买一双鞋，用 AI 生成虚拟模特试穿的商品视频。</p>
+        <p>正在寻找 <b>跨境电商 / 海外内容 / 增长运营</b>方向的实习机会，可立即到岗，实习 3 个月以上。</p>
+        <div class="badges">
+          <span class="badge">🎓 音乐学 · 吉首大学</span>
+          <span class="badge">⚖️ 辅修法学</span>
+          <span class="badge">🏅 央音全国青少年艺术展演 <em>市级声乐银奖</em></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="eyebrow reveal">Works</div>
+    <h2 class="reveal">作品</h2>
+    <p class="work-intro reveal">这是我<b>自己买鞋、用 AI（即梦）做出来的商品展示内容</b>——虚拟模特试穿、换装、动态走秀，一套从实物到成片的完整流程。</p>
+
+    <div class="feature reveal">
+      <video src="showcase.mp4" controls playsinline poster="ai-2.png"></video>
+      <div class="cap"><b>AI 商品动态展示</b> · 即梦生成 · 虚拟模特试穿走秀（点击图片可放大查看）</div>
+    </div>
+
+    <div class="gallery">
+      <div class="gallery-item reveal" data-full="ai-2.png" data-cap="AI 商品图 · 8K 高清全身虚拟模特">
+        <img src="ai-2.png" alt="AI 生成 8K 全身图">
+        <div class="cap"><b>AI 商品图 · 全身像</b><br>8K 高清</div>
+      </div>
+      <div class="gallery-item reveal" data-full="ai-1.png" data-cap="AI 换装 · 把鞋子换到虚拟模特身上">
+        <img src="ai-1.png" alt="AI 换装图">
+        <div class="cap"><b>AI 换装</b><br>把鞋子换到模特身上</div>
+      </div>
+      <div class="gallery-item reveal" data-full="shoes.png" data-cap="鞋子原图 · 我自己买的那双鞋">
+        <img src="shoes.png" alt="鞋子原图">
+        <div class="cap"><b>鞋子原图</b><br>我买的那双鞋</div>
+      </div>
+      <div class="gallery-item landscape reveal" data-full="ai-evidence.png" data-cap="会用 AI 的证据 · AI 工具实操截图">
+        <img src="ai-evidence.png" alt="AI 工具实操证据">
+        <div class="cap"><b>会用 AI 的证据</b><br>AI 工具实操截图</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap">
+    <div class="stat reveal"><div class="num"><span data-count="12">0</span>万<i>+</i></div><div class="label">抖音总阅读量</div></div>
+    <div class="stat reveal"><div class="num"><span data-count="1887">0</span></div><div class="label">获赞</div></div>
+    <div class="stat reveal"><div class="num"><span data-count="19">0</span></div><div class="label">累计发布作品</div></div>
+    <div class="stat reveal"><div class="num"><span data-count="3">0</span></div><div class="label">独立操盘平台</div></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <div class="eyebrow reveal">Results</div>
+    <h2 class="reveal" style="margin-bottom:14px;">运营战绩</h2>
+    <p class="work-intro reveal">独立操盘多平台的内容与店铺，以下为真实运营数据截图，点击可放大查看。</p>
+
+    <h3 class="sub reveal" style="margin-top:36px;">抖音 · 校园才艺垂类</h3>
+    <p class="sub-line reveal">19 篇作品 · 总阅读量 12 万+ · 获赞 1887</p>
+    <div class="gallery portrait">
+      <div class="gallery-item reveal" data-full="douyin-1.jpg" data-cap="抖音账号数据截图">
+        <img src="douyin-1.jpg" alt="抖音账号数据">
+        <div class="cap"><b>账号数据</b><br>主页 · 粉丝 / 获赞</div>
+      </div>
+      <div class="gallery-item reveal" data-full="douyin-2.jpg" data-cap="抖音账号数据截图">
+        <img src="douyin-2.jpg" alt="抖音数据总览">
+        <div class="cap"><b>数据总览</b><br>总阅读量 12 万+</div>
+      </div>
+      <div class="gallery-item reveal" data-full="douyin-3.jpg" data-cap="抖音账号数据截图">
+        <img src="douyin-3.jpg" alt="抖音作品互动数据">
+        <div class="cap"><b>作品互动</b><br>获赞 1887 · 19 篇</div>
+      </div>
+    </div>
+
+    <h3 class="sub reveal" style="margin-top:56px;">小红书店铺 · 独立运营</h3>
+    <p class="sub-line reveal">选品 · 上架 · 内容引流 · 数据复盘</p>
+    <div class="gallery portrait one">
+      <div class="gallery-item reveal" data-full="xiaohongshu.jpg" data-cap="小红书店铺实操截图">
+        <img src="xiaohongshu.jpg" alt="小红书店铺">
+        <div class="cap"><b>小红书店铺</b><br>独立运营 · 实操截图</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="exp">
+  <div class="wrap">
+    <div class="eyebrow reveal">Experience</div>
+    <h2 class="reveal" style="margin-bottom:44px;">经历</h2>
+
+    <div class="exp reveal">
+      <div class="time">2026.03 – 2026.12</div>
+      <h3>独立运营</h3>
+      <div class="company">小红书店铺 · 闲鱼店铺 · 抖音账号</div>
+      <ul>
+        <li>搜索与页面优化：负责商品标题、SEO 标签、详情页与 FAQ 撰写，围绕站内搜索规则优化页面，提升曝光与转化。</li>
+        <li>内容策划引流：跟踪平台趋势、策划选题，运用 AIGC 工具产出商品图与笔记素材为店铺引流。</li>
+        <li>数据复盘：监测曝光、访问、转化等核心指标，迭代选品、内容与定价策略。</li>
+        <li>抖音账号：深耕校园才艺垂类，累计发布 19 篇，总阅读量 12 万+（单篇平均 6000+），获赞 1887。</li>
+      </ul>
+    </div>
+
+    <div class="exp reveal">
+      <div class="time">2025.06 – 2025.09</div>
+      <h3>运营助理</h3>
+      <div class="company">湖南悟空家电子商务有限公司（会员制社交电商）</div>
+      <ul>
+        <li>竞品研究：跟踪竞品平台价格带、优惠策略、活动机制与主图卖点，独立输出竞品对比分析并参与汇报。</li>
+        <li>数据分析：覆盖 GMV、订单量、客单价、复购率、退款率，用数据透视表与函数输出周报，为选品与活动决策提供支持。</li>
+        <li>页面与商品运营：负责多品类 SKU 上架、改价、库存核对与详情页优化。</li>
+        <li>活动运营：配合社群团购，配置秒杀、拼团与优惠券，跟进执行与复盘。</li>
+      </ul>
+    </div>
+
+    <div class="exp reveal">
+      <div class="time">2025.01 – 2025.03</div>
+      <h3>运营助理</h3>
+      <div class="company">湖南芒果贝纳文化产业发展有限公司</div>
+      <ul>
+        <li>用户触达：基于活动目标筛选潜在用户，通过电话及线上渠道沟通，挖掘需求并评估转化意向。</li>
+        <li>信息台账：搭建用户信息台账，动态更新沟通记录与流失原因，持续跟进转化，对接执行团队核验参与资格。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow reveal">Skills</div>
+    <h2 class="reveal" style="margin-bottom:40px;">技能</h2>
+    <div class="skills">
+      <div class="skill reveal"><div class="ic">📊</div><h4>数据</h4><p>Excel 数据透视表、函数、VLOOKUP，数据汇总与报表制作</p></div>
+      <div class="skill reveal"><div class="ic">✍️</div><h4>内容</h4><p>账号运营、文案撰写、选题策划，PS、剪映短视频制作</p></div>
+      <div class="skill reveal"><div class="ic">🤖</div><h4>AI 工具</h4><p>即梦、ChatGPT、Claude Code、Canva，会用 AI Agent 搭建工作流</p></div>
+      <div class="skill reveal"><div class="ic">🌏</div><h4>语言</h4><p>英语四级，HelloTalk 与外籍用户实战交流</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div class="eyebrow">Contact</div>
+      <h2>联系我</h2>
+      <p class="lead">如果你在看运营 / 内容方向的实习候选人，欢迎随时联系我。</p>
+      <div class="cta">
+        <a class="primary" href="mailto:3357699626@qq.com">📧 发邮件给我</a>
+        <a href="tel:19311451787">📞 19311451787</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">许峥嵘 · 2027 届 · 可立即到岗 · 音乐学 × 法学 × 运营</div>
+</footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button class="btn close" id="lbClose" aria-label="关闭">✕</button>
+  <button class="btn prev" id="lbPrev" aria-label="上一张">‹</button>
+  <button class="btn next" id="lbNext" aria-label="下一张">›</button>
+  <div class="stage"><img id="lbImg" src="" alt=""><div class="cap" id="lbCap"></div></div>
+</div>
+
+<script>
+  // 滚动浮现
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // 数字滚动动画
+  const counterIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = +el.dataset.count;
+      const dur = 1200, start = performance.now();
+      (function tick(now) {
+        const p = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased).toLocaleString();
+        if (p < 1) requestAnimationFrame(tick);
+      })(start);
+      counterIO.unobserve(el);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('[data-count]').forEach(el => counterIO.observe(el));
+
+  // 灯箱
+  const items = Array.from(document.querySelectorAll('.gallery-item'));
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCap = document.getElementById('lbCap');
+  let idx = 0;
+  function open(i) {
+    idx = i; lbImg.src = items[i].dataset.full; lbCap.textContent = items[i].dataset.cap;
+    lb.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function close() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+  function step(d) { idx = (idx + d + items.length) % items.length; open(idx); }
+  items.forEach((it, i) => it.addEventListener('click', () => open(i)));
+  document.getElementById('lbClose').addEventListener('click', close);
+  document.getElementById('lbPrev').addEventListener('click', (e) => { e.stopPropagation(); step(-1); });
+  document.getElementById('lbNext').addEventListener('click', (e) => { e.stopPropagation(); step(1); });
+  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+
+  // 移动端菜单
+  const nav = document.getElementById('nav');
+  document.getElementById('menuBtn').addEventListener('click', () => nav.classList.toggle('mobile-open'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => nav.classList.remove('mobile-open')));
+</script>
+</body>
+</html>
